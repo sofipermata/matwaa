@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADVENTURE MATH: Misi Barisan dan Deret Aritmatika</title>
+<meta name="claude:search" content="Game belajar matematika interaktif untuk kelas X SMA/MA tentang barisan dan deret aritmatika. Berisi materi, laboratorium maya dengan tiga simulasi, 11 soal latihan, poin, lencana, level, refleksi, dan halaman hasil. Mirip aplikasi edukasi bergaya game petualangan.">
+<style>
+:root{--bg1:#e8eeff;--bg2:#efe6ff;--card:#fff;--tx:#1b1b3a;--mut:#5a5a80;--pri:#5b3fd6;--sec:#2563eb;--acc:#fbbf24;--on:#2a1d00;--ok:#15803d;--bad:#b91c1c;--line:#d9d9f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#12163a;--bg2:#241449;--card:#1d1f45;--tx:#eef0ff;--mut:#a8abd6;--pri:#9b8cff;--sec:#6ea0ff;--ok:#4ade80;--bad:#fca5a5;--line:#363a73}}
+:root[data-theme="dark"]{--bg1:#12163a;--bg2:#241449;--card:#1d1f45;--tx:#eef0ff;--mut:#a8abd6;--pri:#9b8cff;--sec:#6ea0ff;--ok:#4ade80;--bad:#fca5a5;--line:#363a73}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--tx);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;margin:.2em 0 .4em;line-height:1.2}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:2px solid var(--line);padding:8px 12px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.logo{font-weight:800;color:var(--pri);cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.chip{background:var(--bg1);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sec),var(--pri),var(--acc));transition:width .5s}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:none;font-size:13px;padding:5px 10px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.scr{display:none;animation:in .35s}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--pri);background:var(--card);color:var(--pri);border-radius:12px;padding:9px 16px;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.p{background:var(--pri);color:#fff}button.y{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button.on{background:var(--pri);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero{text-align:center;padding:26px 8px}
+.bot{font-size:92px;animation:fl 2.4s ease-in-out infinite;display:inline-block}
+@keyframes fl{50%{transform:translateY(-14px) rotate(4deg)}}
+.hero h1{font-size:clamp(34px,9vw,60px);color:var(--pri);letter-spacing:1px}
+.hero p{color:var(--mut);font-size:18px}
+.hero .row{justify-content:center;margin-top:14px}
+.big{font-size:19px;padding:13px 26px}
+.fm{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.2em;background:var(--bg1);border-radius:10px;padding:6px 12px;display:inline-block;margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;margin:0 2px}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.seq{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.nb{min-width:46px;height:46px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;padding:0 6px;animation:pop .5s backwards;animation-delay:calc(var(--i)*.25s)}
+.df{color:var(--sec);font-weight:800;animation:pop .5s backwards;animation-delay:calc(var(--i)*.25s)}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.goal{display:flex;gap:12px;align-items:center;animation:in .5s backwards;animation-delay:calc(var(--i)*.15s)}.goal b{font-size:30px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;border-left:6px solid}
+.fb.ok{background:#16a34a22;border-color:var(--ok)}.fb.no{background:#dc262622;border-color:var(--bad)}
+.opts{display:grid;gap:8px}.opts button{text-align:left}
+input[type=number],input[type=text],textarea{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg1);color:var(--tx);width:100%;max-width:260px}
+textarea{max-width:none;min-height:60px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px;margin:8px 0}.bars div{flex:1;background:linear-gradient(var(--acc),var(--pri));border-radius:8px 8px 0 0;color:#fff;font-size:12px;text-align:center;min-height:18px;transition:height .4s}
+.slot{min-height:50px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;margin:4px;padding:6px 12px;border-radius:12px;background:var(--bg1);border:2px solid var(--line);opacity:.4}.badge.got{opacity:1;border-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{text-align:center;font-size:28px;font-weight:800;color:var(--pri)}.stat small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.star{font-size:38px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--on);font-weight:800;padding:10px 18px;border-radius:14px;z-index:20;display:none}
+.cf{position:fixed;top:-5vh;font-size:26px;animation:fall 1.8s ease-in forwards;z-index:30;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+label{font-weight:700;display:block;margin:10px 0 4px}
+.cm{font-family:Georgia,serif;line-height:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span class="logo" onclick="go('home')">🧮 ADVENTURE MATH</span>
+ <div class="chips"><span class="chip" id="hLv">Pemula</span><span class="chip" id="hPt">⭐ 0 poin</span><span class="chip" id="hPg">0%</span><button id="mus" onclick="tglMus()" style="padding:2px 10px;font-size:13px">🎵 Musik: OFF</button></div></div>
+ <div class="bar"><i id="pb"></i></div>
+ <nav id="nav"></nav>
+</header>
+<main>
+<section class="scr" id="home"><div class="hero">
+ <div class="bot">🤖</div>
+ <h1>ADVENTURE MATH</h1>
+ <p>Petualangan Menaklukkan Barisan dan Deret Aritmatika</p>
+ <div class="row"><button class="p big" onclick="go('tujuan')">🚀 MULAI BELAJAR</button><button class="y big" onclick="go('petunjuk')">📖 PETUNJUK PERMAINAN</button><button class="big" onclick="go('profil')">👤 PROFIL</button></div>
+ <p style="font-weight:700;color:var(--sec)">Dibuat oleh: Sofi Permata XII.7</p>
+ <p style="font-size:14px">Misi: pelajari materi, bereksperimen di lab, taklukkan 11 tantangan, dan raih gelar Master Matematika!</p>
+</div></section>
+
+<section class="scr" id="petunjuk"><h2>📖 Petunjuk Permainan</h2><div class="card">
+ <p>1. Isi nama di menu <b>Profil</b>.<br>2. Baca <b>Tujuan</b> dan pelajari <b>Materi</b> (4 subbab).<br>3. Coba 3 simulasi di <b>Lab Maya</b>.<br>4. Kerjakan <b>Latihan</b>: 10 soal + 1 misi akhir. Jawaban benar = 10 poin (misi = 20 poin).<br>5. Isi <b>Refleksi</b>, lalu lihat <b>Hasil</b>.</p>
+ <p>Level: Pemula (0), Penjelajah (30), Ahli (70), Master Matematika (100 poin). Kumpulkan semua lencana!</p>
+ <button class="p" onclick="go('tujuan')">Siap, lanjut!</button></div></section>
+
+<section class="scr" id="profil"><h2>👤 Profil</h2><div class="card">
+ <label for="nm">Nama kamu</label><div class="row"><input type="text" id="nm" maxlength="30" placeholder="Tulis namamu"><button class="p" onclick="saveNm()">Simpan</button></div>
+ <div id="pf" style="margin-top:12px"></div></div></section>
+
+<section class="scr" id="tujuan"><h2>🎯 Tujuan Pembelajaran</h2><p>Setelah bermain, kamu mampu:</p><div id="goals"></div>
+ <button class="p" onclick="go('materi')">Ke Math Learning Zone</button></section>
+
+<section class="scr" id="materi"><h2>📚 Math Learning Zone</h2><div class="row" id="tabs"></div><div class="card" id="mt"></div>
+ <div class="row"><button onclick="tab(Math.max(0,S.t-1))">◀ Sebelumnya</button><button class="p" onclick="S.t<3?tab(S.t+1):go('lab')">Lanjut ▶</button></div></section>
+
+<section class="scr" id="lab"><h2>🧪 Laboratorium Maya</h2>
+ <div class="card"><h3>Simulasi 1: Susun Pola Bilangan</h3><p>Klik angka satu per satu agar membentuk barisan aritmatika dari yang terkecil.</p>
+ <div id="s1p" class="row"></div><p>Susunanmu (klik untuk menghapus):</p><div class="slot" id="s1a"></div><div class="bars" id="s1v"></div>
+ <div class="row"><button class="p" onclick="chk1()">Periksa</button><button onclick="new1()">Soal baru</button></div><div id="s1f"></div></div>
+ <div class="card"><h3>Simulasi 2: Temukan Nilai Beda</h3><div class="seq" id="s2q"></div>
+ <div class="row"><input type="number" id="s2i" placeholder="b = ?"><button class="p" onclick="chk2()">Periksa jawaban</button><button onclick="new2()">Barisan baru</button></div><div id="s2f"></div></div>
+ <div class="card"><h3>Simulasi 3: Kalkulator Barisan dan Deret</h3>
+ <div class="row"><div>Suku pertama (a)<br><input type="number" id="ca" value="2" oninput="calc(1)"></div><div>Beda (b)<br><input type="number" id="cb" value="3" oninput="calc(1)"></div><div>Banyak suku (n)<br><input type="number" id="cn" value="10" min="1" oninput="calc(1)"></div></div>
+ <button class="p" style="margin-top:8px" onclick="calc(1)">Hitung</button><div class="cm" id="cr"></div></div>
+ <button class="p" onclick="go('quiz')">Ke Math Challenge ▶</button></section>
+
+<section class="scr" id="quiz"><h2>⚔️ Math Challenge</h2><div id="qz"></div></section>
+
+<section class="scr" id="refleksi"><h2>💭 Refleksi Pembelajaran</h2><div class="card" id="rf"></div></section>
+
+<section class="scr" id="hasil"><h2>🏆 Hasil Akhir</h2><div id="hs"></div></section>
+</main>
+<footer style="text-align:center;font-size:13px;color:var(--mut);padding:0 12px 24px">ADVENTURE MATH · Dibuat oleh Sofi Permata XII.7</footer>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const p=x=>x<0?`(${x})`:x, fx=x=>Number(x.toFixed(2));
+const UN='U<sub>n</sub> = a + (n − 1)b', SN1=`S<sub>n</sub> = ${fr('n',2)}(2a + (n − 1)b)`, SN2=`S<sub>n</sub> = ${fr('n',2)}(a + U<sub>n</sub>)`;
+const fresh=()=>({name:'',pts:0,res:{},ok:0,no:0,st:0,mx:0,qi:0,mv:new Set(),lab:new Set(),rf:null,t:0,bd:new Set()});
+let S=fresh();
+try{S.name=localStorage.getItem('am_name')||''}catch(e){}
+const Q=[
+{t:'mc',q:'Diketahui barisan 3, 7, 11, 15, ... Berapakah beda barisan tersebut?',o:['3','4','5','6'],a:1,h:'Kurangkan suku kedua dengan suku pertama.',e:'b = U2 − U1 = 7 − 3 = 4. Cek: 11 − 7 = 4. Selisih tetap, jadi b = 4.'},
+{t:'mc',q:'Manakah yang merupakan barisan aritmatika?',o:['2, 4, 8, 16','5, 10, 15, 20','1, 4, 9, 16','1, 2, 4, 7'],a:1,h:'Cari barisan yang selisih antarsuku berurutannya selalu sama.',e:'Barisan 5, 10, 15, 20 punya selisih tetap 5. Yang lain selisihnya berubah-ubah.'},
+{t:'mc',q:'Dua suku berikutnya dari 20, 17, 14, 11, ... adalah ...',o:['9 dan 7','8 dan 5','8 dan 6','10 dan 9'],a:1,h:'Beda barisan ini negatif.',e:'b = 17 − 20 = −3. Suku berikutnya 11 − 3 = 8, lalu 8 − 3 = 5.'},
+{t:'mc',q:'Beda dari barisan 12, 9, 6, 3, ... adalah ...',o:['3','−3','−4','4'],a:1,h:'Beda = suku berikutnya dikurangi suku sebelumnya.',e:'b = 9 − 12 = −3. Barisan menurun, maka beda bernilai negatif.'},
+{t:'n',q:'Diketahui barisan aritmatika dengan suku pertama 5 dan beda 3. Tentukan suku ke-10!',a:32,h:'Gunakan Un = a + (n − 1)b dengan n = 10.',e:'U10 = 5 + (10 − 1)×3 = 5 + 27 = 32.'},
+{t:'n',q:'Tentukan suku ke-12 dari barisan 4, 9, 14, ...',a:59,h:'Tentukan dulu a = 4 dan b = 5.',e:'U12 = 4 + (12 − 1)×5 = 4 + 55 = 59.'},
+{t:'n',q:'Barisan aritmatika memiliki a = 100 dan b = −4. Tentukan U15!',a:44,h:'Hati-hati, bedanya negatif.',e:'U15 = 100 + 14×(−4) = 100 − 56 = 44.'},
+{t:'n',q:'Diketahui deret 2 + 4 + 6 + 8 + ... Tentukan jumlah 10 suku pertamanya!',a:110,h:'a = 2, b = 2, n = 10. Pakai Sn = n/2 (2a + (n − 1)b).',e:'S10 = 10/2 (4 + 9×2) = 5 × 22 = 110.'},
+{t:'n',q:'Deret aritmatika dengan a = 3 dan b = 4. Tentukan S8!',a:136,h:'Sn = n/2 (2a + (n − 1)b).',e:'S8 = 8/2 (6 + 7×4) = 4 × 34 = 136.'},
+{t:'n',q:'Tentukan jumlah 12 suku pertama dari 5 + 8 + 11 + ...',a:258,h:'a = 5, b = 3, n = 12.',e:'S12 = 12/2 (10 + 11×3) = 6 × 43 = 258.'},
+{t:'n',m:1,q:'🎭 MISI AKHIR: Sebuah gedung teater memiliki 12 kursi di baris pertama. Setiap baris berikutnya memuat 2 kursi lebih banyak. Jika ada 15 baris, berapa total kursi di gedung itu?',a:390,h:'Ini deret aritmatika: a = 12, b = 2, n = 15. Cari jumlahnya.',e:'S15 = 15/2 (24 + 14×2) = 15/2 × 52 = 390 kursi.'}
+];
+const NAV=[['home','Beranda'],['tujuan','Tujuan'],['materi','Materi'],['lab','Lab Maya'],['quiz','Latihan'],['refleksi','Refleksi'],['hasil','Hasil']];
+$('nav').innerHTML=NAV.map(n=>`<button onclick="go('${n[0]}')">${n[1]}</button>`).join('');
+const LV=[[100,'Master Matematika'],[70,'Ahli'],[30,'Penjelajah'],[0,'Pemula']];
+const lvl=()=>LV.find(l=>S.pts>=l[0])[1];
+const done=()=>Object.keys(S.res).length>=Q.length;
+const pct=()=>Math.round(S.ok/Q.length*100);
+const BD=[['🚀','Penjelajah Materi',()=>S.mv.size>=4],['🧪','Ilmuwan Lab',()=>S.lab.size>=3],['🔥','Beruntun 3x',()=>S.mx>=3],['🎯','Penuntas Latihan',done],['🌟','Bintang Tiga',()=>done()&&pct()>=90],['📝','Si Reflektif',()=>!!S.rf],['👑','Master Matematika',()=>S.pts>=100]];
+function progress(){return Math.round((S.mv.size+S.lab.size+Object.keys(S.res).length+(S.rf?1:0))/19*100)}
+function upd(){
+ $('hLv').textContent='🏅 '+lvl();$('hPt').textContent='⭐ '+S.pts+' poin';const g=progress();$('hPg').textContent=g+'%';$('pb').style.width=g+'%';
+ BD.forEach(b=>{if(b[2]()&&!S.bd.has(b[1])){S.bd.add(b[1]);toast('Lencana baru: '+b[0]+' '+b[1]);burst()}});
+}
+let tm;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(()=>e.style.display='none',2600)}
+function burst(){for(let i=0;i<24;i++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','✨','🎉','➕'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+let ac,mi,mo=false;
+function tone(f,d=.15,ty='sine',v=.07,at=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const c=ac,o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sOk=()=>{tone(660,.12);tone(880,.2,'sine',.07,.12)},sNo=()=>tone(180,.3,'sawtooth',.04);
+function tglMus(){mo=!mo;$('mus').textContent='🎵 Musik: '+(mo?'ON':'OFF');clearInterval(mi);if(mo){let i=0;const n=[262,294,330,392,440,392,330,294];mi=setInterval(()=>tone(n[i++%8],.35,'triangle',.03),420)}}
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');
+ if(id==='materi')tab(S.t);if(id==='quiz')showQ();if(id==='hasil')hasil();if(id==='profil')profil();if(id==='refleksi')refl();if(id==='tujuan')goals();if(id==='lab'&&!s1)initLab();
+ window.scrollTo({top:0,behavior:'smooth'})}
+function goals(){const g=['Menjelaskan pengertian barisan dan deret aritmatika.','Mengidentifikasi pola dan beda pada barisan aritmatika.','Menentukan suku ke-n suatu barisan aritmatika.','Menentukan jumlah n suku pertama deret aritmatika.','Menyelesaikan masalah kontekstual barisan dan deret aritmatika.'],ic=['💡','🔍','🔢','➕','🏗️'];
+ $('goals').innerHTML=g.map((t,i)=>`<div class="card goal" style="--i:${i}"><b>${ic[i]}</b><span>${t}</span></div>`).join('')}
+function saveNm(){S.name=$('nm').value.trim();try{localStorage.setItem('am_name',S.name)}catch(e){}toast('Profil tersimpan!');profil()}
+function profil(){$('nm').value=S.name;$('pf').innerHTML=`<p>Halo, <b>${S.name||'Petualang'}</b>! Level: <b>${lvl()}</b> · Poin: <b>${S.pts}</b> · Kemajuan: <b>${progress()}%</b></p>`+BD.map(b=>`<span class="badge ${S.bd.has(b[1])?'got':''}">${b[0]} ${b[1]}</span>`).join('')}
+// MATERI
+const TB=['A. Barisan','B. Suku ke-n','C. Deret','D. Jumlah n suku'];
+const seqH=(a,b,k)=>{let h='<div class="seq">';for(let i=0;i<k;i++){h+=`<span class="nb" style="--i:${i*2}">${a+i*b}</span>`;if(i<k-1)h+=`<span class="df" style="--i:${i*2+1}">+${b}</span>`}return h+'</div>'};
+function tab(i){S.t=i;S.mv.add(i);$('tabs').innerHTML=TB.map((t,j)=>`<button class="${j===i?'on':''}" onclick="tab(${j})">${t}</button>`).join('');
+ const M=[
+ `<h3>Pengertian Barisan Aritmatika</h3><p>Barisan aritmatika adalah susunan bilangan yang memiliki <b>selisih tetap</b> antara dua suku yang berurutan. Selisih tetap itu disebut <b>beda</b> (b).</p><p>Contoh: 2, 5, 8, 11, 14, ...</p>${seqH(2,3,5)}<p>Setiap suku bertambah 3, jadi b = 5 − 2 = 3. Dalam kehidupan sehari-hari: anak tangga yang tingginya sama, atau tabungan yang naik Rp5.000 tiap minggu.</p>`,
+ `<h3>Rumus Suku ke-n</h3><div class="fm">${UN}</div><p>U<sub>n</sub> = suku ke-n · a = suku pertama · n = nomor suku · b = beda</p><p><b>Contoh:</b> Tentukan U10 dari barisan 2, 5, 8, ...</p><p>1) a = 2 dan b = 5 − 2 = 3<br>2) U10 = 2 + (10 − 1)×3<br>3) U10 = 2 + 27 = <b>29</b></p>`,
+ `<h3>Pengertian Deret Aritmatika</h3><p>Deret aritmatika adalah <b>penjumlahan</b> suku-suku dari barisan aritmatika.</p><p>Contoh: 2 + 5 + 8 + 11 + 14 + ... Lima suku pertamanya berjumlah 2 + 5 + 8 + 11 + 14 = <b>40</b>.</p>${seqH(2,3,5)}<p>Barisan itu daftar bilangannya, deret itu hasil menjumlahkannya.</p>`,
+ `<h3>Jumlah n Suku Pertama</h3><div class="fm">${SN1}</div><br><div class="fm">${SN2}</div><p>S<sub>n</sub> = jumlah n suku pertama · a = suku pertama · b = beda · U<sub>n</sub> = suku ke-n</p><p><b>Contoh:</b> Jumlah 10 suku pertama dari 2 + 5 + 8 + ...</p><p>1) a = 2, b = 3, n = 10<br>2) S10 = 10/2 (2×2 + 9×3) = 5 × 31<br>3) S10 = <b>155</b></p><p>Ilustrasi: menyusun kursi di teater yang tiap barisnya bertambah jumlahnya.</p>`];
+ $('mt').innerHTML=M[i];upd()}
+// LAB
+let s1,s2;
+function initLab(){new1();new2();calc(0)}
+function new1(){const a=1+rnd(9),b=2+rnd(6),seq=[0,1,2,3,4].map(i=>a+i*b);let pool=[...seq].sort(()=>Math.random()-.5);s1={seq,pool,pick:[]};$('s1f').innerHTML='';r1()}
+function r1(){$('s1p').innerHTML=s1.pool.map((v,i)=>s1.pick.includes(i)?'':`<button onclick="s1.pick.push(${i});r1()">${v}</button>`).join('');
+ $('s1a').innerHTML=s1.pick.map((i,k)=>`<button class="p" onclick="s1.pick.splice(${k},1);r1()">${s1.pool[i]}</button>`).join('');
+ const mx=s1.seq[4];$('s1v').innerHTML=s1.pick.map(i=>`<div style="height:${s1.pool[i]/mx*100}%">${s1.pool[i]}</div>`).join('')}
+function chk1(){const v=s1.pick.map(i=>s1.pool[i]),b=s1.seq[1]-s1.seq[0];
+ if(v.length<5){$('s1f').innerHTML='<div class="fb no">Pilih kelima angka dulu.</div>';return}
+ if(v.every((x,i)=>x===s1.seq[i])){$('s1f').innerHTML=`<div class="fb ok">✅ Benar! Barisan ${v.join(', ')} memiliki beda tetap b = ${b}.</div>`;sOk();S.lab.add(0);upd()}
+ else{sNo();$('s1f').innerHTML='<div class="fb no">❌ Belum tepat. Urutkan dari kecil ke besar dan pastikan selisih tiap suku sama. Coba lagi!</div>';s1.pick=[];r1()}}
+function new2(){const a=rnd(15)-3;let b=rnd(15)-6;if(!b)b=4;s2={a,b};$('s2q').innerHTML=[0,1,2,3,4].map(i=>`<span class="nb" style="--i:0;background:var(--sec)">${a+i*b}</span>`).join('')+'<span>...</span>';$('s2i').value='';$('s2f').innerHTML=''}
+function chk2(){const v=$('s2i').value;if(v==='')return;const {a,b}=s2;
+ if(+v===b){sOk();S.lab.add(1);$('s2f').innerHTML=`<div class="fb ok">✅ Tepat! b = U2 − U1 = ${a+b} − ${p(a)} = ${b}. Cek: U3 − U2 = ${a+2*b} − ${p(a+b)} = ${b}.</div>`;upd()}
+ else{sNo();$('s2f').innerHTML=`<div class="fb no">❌ Belum tepat. Petunjuk: beda = suku kedua − suku pertama = ${a+b} − ${p(a)}. Jadi b = ${b}.</div>`}}
+function calc(m){const a=+$('ca').value,b=+$('cb').value,n=Math.floor(+$('cn').value);
+ if(!(n>=1)||$('ca').value===''||$('cb').value===''){$('cr').innerHTML='Isi a, b, dan n (n ≥ 1).';return}
+ const U=a+(n-1)*b,t=2*a+(n-1)*b,Sn=n*t/2;
+ $('cr').innerHTML=`<p><b>Suku ke-n</b><br>U<sub>n</sub> = a + (n − 1)b<br>= ${a} + (${n} − 1)×${p(b)}<br>= ${a} + ${p(fx((n-1)*b))}<br>= <b>${fx(U)}</b></p><p><b>Jumlah n suku pertama</b><br>S<sub>n</sub> = n/2 (2a + (n − 1)b)<br>= ${n}/2 (2×${p(a)} + (${n} − 1)×${p(b)})<br>= ${n}/2 (${fx(2*a)} + ${p(fx((n-1)*b))})<br>= ${n}/2 × ${p(fx(t))}<br>= <b>${fx(Sn)}</b></p>`;
+ if(m){S.lab.add(2);upd()}}
+// QUIZ
+function showQ(){if(S.qi>=Q.length)return endQ();const q=Q[S.qi];
+ $('qz').innerHTML=`<div class="card"><p class="chip" style="display:inline-block">Soal ${S.qi+1} / ${Q.length} · ${q.m?'Misi Akhir':q.t==='mc'?'Konsep & Pola':S.qi<7?'Suku ke-n':'Jumlah n suku'}</p><h3>${q.q}</h3>`+
+ (q.t==='mc'?`<div class="opts">${q.o.map((o,i)=>`<button onclick="ans(${i})">${'ABCD'[i]}. ${o}</button>`).join('')}</div>`:`<div class="row"><input type="number" id="qa" placeholder="Jawabanmu" onkeydown="if(event.key==='Enter')ans()"><button class="p" onclick="ans()">Periksa</button></div>`)+`<div id="qf"></div></div>`}
+function ans(i){const q=Q[S.qi];if(S.res[S.qi]!==undefined)return;let ok;
+ if(q.t==='mc')ok=i===q.a;else{const v=$('qa').value;if(v==='')return;ok=+v===q.a}
+ S.res[S.qi]=ok;
+ if(ok){S.ok++;S.st++;S.mx=Math.max(S.mx,S.st);S.pts+=q.m?20:10;sOk();if(q.m)burst()}else{S.no++;S.st=0;sNo()}
+ $('qf').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'🎉 <b>Hebat, jawabanmu benar!</b> '+(q.m?'+20':'+10')+' poin.':'💡 <b>Belum tepat.</b> Petunjuk: '+q.h}<br><b>Pembahasan:</b> ${q.e}</div><button class="p" style="margin-top:10px" onclick="S.qi++;showQ()">${S.qi<Q.length-1?'Soal berikutnya ▶':'Lihat ringkasan ▶'}</button>`;
+ document.querySelectorAll('#qz .opts button').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('on')});upd()}
+const stars=()=>pct()>=90?3:pct()>=60?2:pct()>=30?1:0;
+function endQ(){$('qz').innerHTML=`<div class="card" style="text-align:center"><h3>Tantangan selesai!</h3><div class="star">${'⭐'.repeat(stars())||'🌱'}</div><p>Benar: <b>${S.ok}</b> · Salah: <b>${S.no}</b> · Poin: <b>${S.pts}</b></p><div class="row" style="justify-content:center"><button onclick="S.qi=0;S.res={};S.ok=0;S.no=0;S.pts=0;S.st=0;showQ();upd()">Ulangi latihan</button><button class="p" onclick="go('refleksi')">Isi Refleksi ▶</button></div></div>`;upd()}
+// REFLEKSI
+const RQ=['Apa hal baru yang kamu pelajari tentang barisan dan deret aritmatika?','Bagian materi mana yang paling mudah kamu pahami?','Bagian mana yang masih sulit dipahami?','Apakah simulasi virtual lab membantumu memahami konsep barisan dan deret aritmatika?','Bagaimana penerapan barisan dan deret aritmatika dalam kehidupan sehari-hari?'];
+function refl(){const r=S.rf;$('rf').innerHTML=RQ.map((q,i)=>`<label for="r${i}">${i+1}. ${q}</label><textarea id="r${i}">${r?r.a[i]:''}</textarea>`).join('')+`<label>Tingkat pemahamanmu</label><div class="row">${['Sangat Paham','Paham','Cukup Paham','Belum Paham'].map(l=>`<label style="font-weight:400;margin:0"><input type="radio" name="lv" value="${l}" ${r&&r.l===l?'checked':''}> ${l}</label>`).join('')}</div><div class="row" style="margin-top:12px"><button class="p" onclick="saveR()">💾 SIMPAN REFLEKSI</button></div><div id="rm"></div>`}
+function saveR(){const l=document.querySelector('input[name=lv]:checked');if(!l){$('rm').innerHTML='<div class="fb no">Pilih tingkat pemahamanmu dulu.</div>';return}
+ S.rf={a:RQ.map((q,i)=>$('r'+i).value),l:l.value};const m={'Sangat Paham':'Luar biasa! Bagikan ilmumu ke teman agar mereka ikut hebat.','Paham':'Bagus! Sedikit latihan lagi dan kamu akan jadi master.','Cukup Paham':'Kamu di jalur yang benar. Ulangi materi dan lab untuk memperkuat pemahaman.','Belum Paham':'Tidak apa-apa, semua pembelajar mulai dari sini. Ulangi materi pelan-pelan, kamu pasti bisa!'}[l.value];
+ $('rm').innerHTML=`<div class="fb ok">💪 ${m}</div><button class="y" style="margin-top:10px" onclick="go('hasil')">Lihat Hasil Akhir ▶</button>`;upd()}
+// HASIL
+function hasil(){const g=progress(),pc=done()?pct():0;
+ const k=!done()?'Selesaikan semua latihan untuk melihat kesimpulan lengkap.':pc>=80?'Kamu sudah menguasai konsep barisan dan deret aritmatika dengan sangat baik.':pc>=60?'Pemahamanmu sudah baik. Ulangi bagian yang masih keliru agar makin mantap.':'Kamu sudah memulai dengan baik. Ulangi materi dan lab, lalu coba latihan lagi.';
+ $('hs').innerHTML=`<div class="card" style="text-align:center"><h3>${S.name||'Petualang'} · ${lvl()}</h3><div class="star">${'⭐'.repeat(stars())||'🌱'}</div>
+ <div class="grid2"><div class="stat">${S.pts}<small>Skor akhir</small></div><div class="stat">${S.ok}<small>Jawaban benar</small></div><div class="stat">${S.no}<small>Jawaban salah</small></div><div class="stat">${g}%<small>Penyelesaian</small></div></div></div>
+ <div class="card"><h3>Lencana</h3>${BD.map(b=>`<span class="badge ${S.bd.has(b[1])?'got':''}">${b[0]} ${b[1]}</span>`).join('')}</div>
+ <div class="card"><h3>Kesimpulan</h3><p>${k}</p><p>✨ Ingat: setiap angka besar dimulai dari satu langkah kecil. Terus berpetualang bersama matematika!</p>
+ <div class="row"><button class="p" onclick="S=Object.assign(fresh(),{name:S.name});s1=null;upd();go('home')">🔄 ULANGI PERMAINAN</button><button onclick="go('home')">🏠 KEMBALI KE MENU UTAMA</button></div></div>`}
+upd();go('home');
+</script>
+</body>
+</html>
